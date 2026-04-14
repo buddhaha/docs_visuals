@@ -1,0 +1,173 @@
+:root {
+  color-scheme: light dark;
+  font-family: "IBM Plex Sans", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  background:
+    radial-gradient(circle at top left, rgba(216, 90, 48, 0.16), transparent 26%),
+    radial-gradient(circle at top right, rgba(55, 138, 221, 0.14), transparent 24%),
+    linear-gradient(180deg, #f8f4ee 0%, #f1ece4 100%);
+  color: #241f19;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px 20px 32px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8d634f;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.lede {
+  max-width: 70ch;
+  margin: 16px 0 0;
+  color: #5f5549;
+  font-size: 1.12rem;
+  line-height: 1.72;
+}
+
+.helper-copy {
+  max-width: 72ch;
+  margin: 14px 0 0;
+  color: #4d4338;
+  font-size: 1.02rem;
+  line-height: 1.72;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.stats div {
+  padding: 16px 18px;
+  border: 1px solid rgba(60, 44, 28, 0.09);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(10px);
+}
+
+.stats dt {
+  margin: 0 0 6px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8f8273;
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.canvas-panel {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid rgba(60, 44, 28, 0.09);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 30px 80px rgba(57, 38, 16, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    background:
+      radial-gradient(circle at top left, rgba(216, 90, 48, 0.16), transparent 26%),
+      radial-gradient(circle at top right, rgba(55, 138, 221, 0.12), transparent 24%),
+      linear-gradient(180deg, #181613 0%, #12110f 100%);
+    color: #ece2d2;
+  }
+
+  .eyebrow {
+    color: #c79d8c;
+  }
+
+  .lede {
+    color: #b5ab9f;
+  }
+
+  .helper-copy {
+    color: #c7bdb0;
+  }
+
+  .stats div,
+  .canvas-panel {
+    background: rgba(22, 19, 17, 0.72);
+    border-color: rgba(214, 196, 174, 0.08);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.18);
+  }
+
+  .stats dt {
+    color: #94897d;
+  }
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    padding: 18px 12px 24px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .canvas-panel {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 720px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
